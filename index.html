@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Municipalidad de Capioví</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              green: '#7AC943',
+              blue: '#5BB7DA',
+              orange: '#F28C28',
+              dark: '#3A3A3A',
+              light: '#F5F5F5'
+            },
+            dark: {
+              bg: '#121212',
+              card: '#1E1E1E',
+              text: '#E5E7EB',
+              muted: '#9CA3AF',
+              border: '#2A2A2A',
+              green: '#8FD965',
+              blue: '#6EC1E4',
+              orange: '#F4A340'
+            }
+          },
+          fontFamily: {
+            sans: ['Montserrat', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    referrerpolicy="no-referrer"
+  />
+</head>
+<body class="font-sans text-brand-dark bg-brand-light dark:text-dark-text dark:bg-dark-bg">
+  <div class="relative overflow-hidden">
+    <div class="absolute inset-0 -z-10">
+      <div class="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-brand-blue/15 blur-3xl"></div>
+      <div class="absolute top-40 -left-20 h-72 w-72 rounded-full bg-brand-green/15 blur-3xl"></div>
+      <div class="absolute bottom-0 right-1/3 h-64 w-64 rounded-full bg-brand-orange/10 blur-3xl"></div>
+    </div>
+
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-slate-200 dark:bg-dark-card/90 dark:border-dark-border">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="flex items-center justify-between py-4">
+          <div class="flex items-center gap-3">
+            <div class="h-11 w-11 rounded-xl bg-brand-green text-white grid place-items-center font-bold">C</div>
+            <div>
+              <p class="text-xs uppercase tracking-widest text-brand-blue">Municipalidad</p>
+              <p class="text-lg font-semibold">Capioví</p>
+            </div>
+          </div>
+          <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+            <a class="hover:text-brand-blue dark:hover:text-dark-blue" href="#inicio">Inicio</a>
+            <a class="hover:text-brand-blue dark:hover:text-dark-blue" href="#accesos">Trámites</a>
+            <a class="hover:text-brand-blue dark:hover:text-dark-blue" href="#noticias">Noticias</a>
+            <a class="hover:text-brand-blue dark:hover:text-dark-blue" href="#municipio">Municipio</a>
+            <a class="hover:text-brand-blue dark:hover:text-dark-blue" href="#contacto">Contacto</a>
+          </nav>
+          <div class="flex items-center gap-3">
+            <a class="hidden sm:inline-flex items-center gap-2 rounded-full bg-brand-blue px-4 py-2 text-white text-sm font-semibold shadow-sm hover:bg-brand-blue/90" href="#contacto">
+              <i class="fa-solid fa-message"></i>
+              Contactar
+            </a>
+            <button id="theme-toggle" class="hidden sm:inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-brand-dark dark:border-dark-border dark:text-dark-text" aria-label="Cambiar tema">
+              <i class="fa-solid fa-moon"></i>
+            </button>
+            <button class="md:hidden h-10 w-10 rounded-lg border border-slate-200 text-brand-dark dark:border-dark-border dark:text-dark-text" aria-label="Abrir menú">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="mx-auto max-w-6xl px-4 py-12 md:py-16">
+        <div class="grid gap-10 md:grid-cols-2 md:items-center">
+          <div class="space-y-6">
+            <div class="inline-flex items-center gap-2 rounded-full bg-brand-green/10 px-4 py-2 text-sm font-semibold text-brand-green dark:text-dark-green dark:bg-dark-green/10">
+              <i class="fa-solid fa-tree-city"></i>
+              Gobierno cercano, servicios claros
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold leading-tight text-brand-dark dark:text-dark-text">
+              Información municipal organizada para vos
+            </h1>
+            <p class="text-base md:text-lg text-slate-600 dark:text-dark-muted">
+              Accedé a trámites, noticias y servicios esenciales de Capioví con una experiencia simple, moderna y confiable.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <a class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-green px-6 py-3 text-white font-semibold shadow-lg shadow-brand-green/20 hover:bg-brand-green/90" href="#accesos">
+                <i class="fa-solid fa-bolt"></i>
+                Accesos rápidos
+              </a>
+              <a class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 font-semibold text-brand-dark hover:border-brand-blue hover:text-brand-blue dark:bg-dark-card dark:border-dark-border dark:text-dark-text dark:hover:text-dark-blue" href="#noticias">
+                <i class="fa-regular fa-newspaper"></i>
+                Ver novedades
+              </a>
+            </div>
+            <div class="flex flex-wrap gap-4 text-sm text-slate-600 dark:text-dark-muted">
+              <div class="flex items-center gap-2"><i class="fa-solid fa-clock"></i> Atención de 7:00 a 13:00</div>
+              <div class="flex items-center gap-2"><i class="fa-solid fa-location-dot"></i> Av. Principal 123</div>
+              <div class="flex items-center gap-2"><i class="fa-solid fa-phone"></i> 03743 45-0000</div>
+            </div>
+          </div>
+          <div class="relative">
+            <div class="rounded-3xl bg-white p-6 shadow-xl shadow-slate-200 dark:bg-dark-card dark:shadow-none dark:border dark:border-dark-border">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div class="rounded-2xl bg-brand-blue/10 p-4 dark:bg-dark-blue/10">
+                  <p class="text-xs uppercase tracking-widest text-brand-blue dark:text-dark-blue">Avisos</p>
+                  <p class="mt-2 text-lg font-semibold">Corte programado</p>
+                  <p class="text-sm text-slate-600 dark:text-dark-muted">Viernes 8:00 a 11:00</p>
+                </div>
+                <div class="rounded-2xl bg-brand-blue/10 p-4 dark:bg-dark-blue/10">
+                  <p class="text-xs uppercase tracking-widest text-brand-blue dark:text-dark-blue">Servicios</p>
+                  <p class="mt-2 text-lg font-semibold">Turnos en línea</p>
+                  <p class="text-sm text-slate-600 dark:text-dark-muted">Gestión rápida y segura</p>
+                </div>
+                <div class="rounded-2xl bg-brand-green/10 p-4 dark:bg-dark-green/10">
+                  <p class="text-xs uppercase tracking-widest text-brand-green dark:text-dark-green">Pagos</p>
+                  <p class="mt-2 text-lg font-semibold">Tasas municipales</p>
+                  <p class="text-sm text-slate-600 dark:text-dark-muted">Vencimiento 10/02</p>
+                </div>
+                <div class="rounded-2xl bg-brand-orange/10 p-4 dark:bg-dark-orange/10">
+                  <p class="text-xs uppercase tracking-widest text-brand-orange dark:text-dark-orange">Eventos</p>
+                  <p class="mt-2 text-lg font-semibold">Agenda cultural</p>
+                  <p class="text-sm text-slate-600 dark:text-dark-muted">Programación semanal</p>
+                </div>
+              </div>
+            </div>
+            <div class="absolute -bottom-6 -left-6 hidden sm:block h-20 w-20 rounded-2xl bg-brand-green/20 dark:bg-dark-green/10"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="accesos" class="mx-auto max-w-6xl px-4 py-12">
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-bold">Accesos rápidos</h2>
+            <p class="text-slate-600 dark:text-dark-muted">Trámites y servicios más consultados.</p>
+          </div>
+          <a class="hidden md:inline-flex items-center gap-2 text-brand-blue font-semibold dark:text-dark-blue" href="#contacto">
+            Ver todos
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm hover:shadow-md transition dark:bg-dark-card dark:border-dark-border dark:hover:border-dark-blue/60">
+            <div class="h-12 w-12 rounded-xl bg-brand-blue/10 grid place-items-center text-brand-blue">
+              <i class="fa-solid fa-file-signature"></i>
+            </div>
+            <h3 class="mt-4 font-semibold">Habilitaciones</h3>
+            <p class="text-sm text-slate-600 dark:text-dark-muted">Gestión de comercios y actividades.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm hover:shadow-md transition dark:bg-dark-card dark:border-dark-border dark:hover:border-dark-green/60">
+            <div class="h-12 w-12 rounded-xl bg-brand-green/10 grid place-items-center text-brand-green">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <h3 class="mt-4 font-semibold">Ambiente</h3>
+            <p class="text-sm text-slate-600 dark:text-dark-muted">Recolección y programas verdes.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm hover:shadow-md transition dark:bg-dark-card dark:border-dark-border dark:hover:border-dark-blue/60">
+            <div class="h-12 w-12 rounded-xl bg-brand-blue/10 grid place-items-center text-brand-blue">
+              <i class="fa-solid fa-hand-holding-heart"></i>
+            </div>
+            <h3 class="mt-4 font-semibold">Desarrollo social</h3>
+            <p class="text-sm text-slate-600 dark:text-dark-muted">Programas y asistencia comunitaria.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm hover:shadow-md transition dark:bg-dark-card dark:border-dark-border dark:hover:border-dark-orange/60">
+            <div class="h-12 w-12 rounded-xl bg-brand-orange/10 grid place-items-center text-brand-orange">
+              <i class="fa-solid fa-ticket"></i>
+            </div>
+            <h3 class="mt-4 font-semibold">Turnos</h3>
+            <p class="text-sm text-slate-600 dark:text-dark-muted">Reservá atención presencial.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="noticias" class="mx-auto max-w-6xl px-4 py-12">
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-bold">Noticias y comunicados</h2>
+            <p class="text-slate-600 dark:text-dark-muted">Información actualizada para la comunidad.</p>
+          </div>
+          <a class="hidden md:inline-flex items-center gap-2 text-brand-blue font-semibold dark:text-dark-blue" href="#">Archivo</a>
+        </div>
+        <div class="mt-8 grid gap-6 lg:grid-cols-3">
+          <article class="rounded-2xl bg-white shadow-sm border border-slate-100 overflow-hidden dark:bg-dark-card dark:border-dark-border">
+            <div class="h-40 bg-gradient-to-br from-brand-blue/20 to-brand-green/10"></div>
+            <div class="p-5">
+              <p class="text-xs uppercase tracking-widest text-brand-blue dark:text-dark-blue">Infraestructura</p>
+              <h3 class="mt-2 font-semibold text-lg">Mejoras en calles y luminarias</h3>
+              <p class="text-sm text-slate-600 mt-2 dark:text-dark-muted">Avanza el plan de mantenimiento barrial con nuevos puntos de luz.</p>
+            </div>
+          </article>
+          <article class="rounded-2xl bg-white shadow-sm border border-slate-100 overflow-hidden dark:bg-dark-card dark:border-dark-border">
+            <div class="h-40 bg-gradient-to-br from-brand-green/20 to-brand-orange/10"></div>
+            <div class="p-5">
+              <p class="text-xs uppercase tracking-widest text-brand-green dark:text-dark-green">Producción</p>
+              <h3 class="mt-2 font-semibold text-lg">Apoyo a ferias y emprendedores</h3>
+              <p class="text-sm text-slate-600 mt-2 dark:text-dark-muted">Nuevas capacitaciones para fortalecer la economía local.</p>
+            </div>
+          </article>
+          <article class="rounded-2xl bg-white shadow-sm border border-slate-100 overflow-hidden dark:bg-dark-card dark:border-dark-border">
+            <div class="h-40 bg-gradient-to-br from-brand-blue/10 to-brand-orange/10"></div>
+            <div class="p-5">
+              <p class="text-xs uppercase tracking-widest text-brand-blue dark:text-dark-blue">Cultura</p>
+              <h3 class="mt-2 font-semibold text-lg">Agenda de verano en la plaza</h3>
+              <p class="text-sm text-slate-600 mt-2 dark:text-dark-muted">Actividades gratuitas para toda la familia.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="municipio" class="mx-auto max-w-6xl px-4 py-12">
+        <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div class="space-y-4">
+            <h2 class="text-2xl md:text-3xl font-bold">Información municipal</h2>
+            <p class="text-slate-600 dark:text-dark-muted">Transparencia, servicios y datos clave del municipio.</p>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl bg-white border border-slate-100 p-5 dark:bg-dark-card dark:border-dark-border">
+                <p class="text-sm text-slate-500 dark:text-dark-muted">Intendencia</p>
+                <p class="mt-2 text-lg font-semibold">Gestión 2025</p>
+                <p class="text-xs text-slate-500 dark:text-dark-muted">Plan estratégico local</p>
+              </div>
+              <div class="rounded-2xl bg-white border border-slate-100 p-5 dark:bg-dark-card dark:border-dark-border">
+                <p class="text-sm text-slate-500 dark:text-dark-muted">Transparencia</p>
+                <p class="mt-2 text-lg font-semibold">Presupuesto abierto</p>
+                <p class="text-xs text-slate-500 dark:text-dark-muted">Informes trimestrales</p>
+              </div>
+              <div class="rounded-2xl bg-white border border-slate-100 p-5 dark:bg-dark-card dark:border-dark-border">
+                <p class="text-sm text-slate-500 dark:text-dark-muted">Salud</p>
+                <p class="mt-2 text-lg font-semibold">Centros de atención</p>
+                <p class="text-xs text-slate-500 dark:text-dark-muted">Turnos y campañas</p>
+              </div>
+              <div class="rounded-2xl bg-white border border-slate-100 p-5 dark:bg-dark-card dark:border-dark-border">
+                <p class="text-sm text-slate-500 dark:text-dark-muted">Turismo</p>
+                <p class="mt-2 text-lg font-semibold">Descubrí Capioví</p>
+                <p class="text-xs text-slate-500 dark:text-dark-muted">Circuitos y atractivos</p>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-3xl bg-white border border-slate-100 p-6 shadow-xl shadow-slate-200 dark:bg-dark-card dark:border-dark-border dark:shadow-none">
+            <h3 class="text-lg font-semibold">Datos útiles</h3>
+            <div class="mt-4 space-y-4">
+              <div class="flex items-start gap-4">
+                <div class="h-10 w-10 rounded-xl bg-brand-green/10 grid place-items-center text-brand-green">
+                  <i class="fa-solid fa-helmet-safety"></i>
+                </div>
+                <div>
+                  <p class="font-semibold">Defensa Civil</p>
+                  <p class="text-sm text-slate-600 dark:text-dark-muted">Emergencias y alertas locales.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="h-10 w-10 rounded-xl bg-brand-blue/10 grid place-items-center text-brand-blue">
+                  <i class="fa-solid fa-bus"></i>
+                </div>
+                <div>
+                  <p class="font-semibold">Transporte</p>
+                  <p class="text-sm text-slate-600 dark:text-dark-muted">Rutas y horarios actualizados.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="h-10 w-10 rounded-xl bg-brand-blue/10 grid place-items-center text-brand-blue">
+                  <i class="fa-solid fa-people-group"></i>
+                </div>
+                <div>
+                  <p class="font-semibold">Participación ciudadana</p>
+                  <p class="text-sm text-slate-600 dark:text-dark-muted">Canales para propuestas y consultas.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contacto" class="mx-auto max-w-6xl px-4 py-12">
+        <div class="rounded-3xl bg-gradient-to-br from-brand-blue to-brand-green p-1">
+          <div class="rounded-[22px] bg-white p-8 md:p-10 dark:bg-dark-card">
+            <div class="grid gap-10 lg:grid-cols-2">
+              <div>
+                <h2 class="text-2xl md:text-3xl font-bold">Contacto institucional</h2>
+                <p class="text-slate-600 mt-3 dark:text-dark-muted">Estamos para ayudarte. Escribinos o acercate al municipio.</p>
+                <div class="mt-6 space-y-4">
+                  <div class="flex items-center gap-3">
+                    <div class="h-10 w-10 rounded-xl bg-brand-blue/10 grid place-items-center text-brand-blue">
+                      <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div>
+                      <p class="text-sm text-slate-500 dark:text-dark-muted">Teléfono</p>
+                      <p class="font-semibold">03743 45-0000</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="h-10 w-10 rounded-xl bg-brand-green/10 grid place-items-center text-brand-green">
+                      <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div>
+                      <p class="text-sm text-slate-500 dark:text-dark-muted">Email</p>
+                      <p class="font-semibold">contacto@capiovi.gov.ar</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="h-10 w-10 rounded-xl bg-brand-blue/10 grid place-items-center text-brand-blue">
+                      <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div>
+                      <p class="text-sm text-slate-500 dark:text-dark-muted">Dirección</p>
+                      <p class="font-semibold">Av. Principal 123, Capioví</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <form class="grid gap-4">
+                <div>
+                  <label class="text-sm font-semibold" for="nombre">Nombre</label>
+                  <input class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/30 dark:bg-dark-bg dark:border-dark-border dark:text-dark-text" id="nombre" type="text" placeholder="Tu nombre" />
+                </div>
+                <div>
+                  <label class="text-sm font-semibold" for="email">Email</label>
+                  <input class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/30 dark:bg-dark-bg dark:border-dark-border dark:text-dark-text" id="email" type="email" placeholder="tu@email.com" />
+                </div>
+                <div>
+                  <label class="text-sm font-semibold" for="mensaje">Mensaje</label>
+                  <textarea class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/30 dark:bg-dark-bg dark:border-dark-border dark:text-dark-text" id="mensaje" rows="4" placeholder="Contanos en qué podemos ayudarte"></textarea>
+                </div>
+                <button class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-blue px-6 py-3 text-white font-semibold hover:bg-brand-blue/90" type="button">
+                  <i class="fa-solid fa-paper-plane"></i>
+                  Enviar consulta
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white dark:bg-dark-card dark:border-dark-border">
+      <div class="mx-auto max-w-6xl px-4 py-10">
+        <div class="grid gap-8 md:grid-cols-4">
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 rounded-xl bg-brand-green text-white grid place-items-center font-bold">C</div>
+              <div>
+                <p class="text-xs uppercase tracking-widest text-brand-blue">Municipalidad</p>
+                <p class="text-lg font-semibold">Capioví</p>
+              </div>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-dark-muted">Gobierno local comprometido con una gestión transparente y cercana.</p>
+          </div>
+          <div>
+            <p class="font-semibold">Secciones</p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-dark-muted">
+              <li><a class="hover:text-brand-blue dark:hover:text-dark-blue" href="#accesos">Trámites y servicios</a></li>
+              <li><a class="hover:text-brand-blue dark:hover:text-dark-blue" href="#noticias">Noticias</a></li>
+              <li><a class="hover:text-brand-blue dark:hover:text-dark-blue" href="#municipio">Municipio</a></li>
+              <li><a class="hover:text-brand-blue dark:hover:text-dark-blue" href="#contacto">Contacto</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-semibold">Servicios</p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-dark-muted">
+              <li>Reclamos y consultas</li>
+              <li>Turnos en línea</li>
+              <li>Pagos municipales</li>
+              <li>Agenda cultural</li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-semibold">Seguinos</p>
+            <div class="mt-3 flex items-center gap-3">
+              <a class="h-10 w-10 rounded-full bg-slate-100 grid place-items-center text-slate-600 hover:bg-brand-blue hover:text-white dark:bg-dark-bg dark:text-dark-muted" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              <a class="h-10 w-10 rounded-full bg-slate-100 grid place-items-center text-slate-600 hover:bg-brand-green hover:text-white dark:bg-dark-bg dark:text-dark-muted" href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a class="h-10 w-10 rounded-full bg-slate-100 grid place-items-center text-slate-600 hover:bg-brand-orange hover:text-white dark:bg-dark-bg dark:text-dark-muted" href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+            <p class="mt-4 text-xs text-slate-500 dark:text-dark-muted">© 2026 Municipalidad de Capioví.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    const stored = localStorage.getItem('theme');
+    if (stored === 'dark') {
+      root.classList.add('dark');
+    }
+    if (stored === 'light') {
+      root.classList.remove('dark');
+    }
+    if (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      root.classList.add('dark');
+    }
+    if (toggle) {
+      const updateIcon = () => {
+        const icon = toggle.querySelector('i');
+        if (!icon) return;
+        if (root.classList.contains('dark')) {
+          icon.className = 'fa-solid fa-sun';
+        } else {
+          icon.className = 'fa-solid fa-moon';
+        }
+      };
+      updateIcon();
+      toggle.addEventListener('click', () => {
+        root.classList.toggle('dark');
+        localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
+        updateIcon();
+      });
+    }
+  </script>
+</body>
+</html>
