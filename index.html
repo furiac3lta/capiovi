@@ -78,11 +78,24 @@
             <button id="theme-toggle" class="hidden sm:inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-brand-dark dark:border-dark-border dark:text-dark-text" aria-label="Cambiar tema">
               <i class="fa-solid fa-moon"></i>
             </button>
-            <button class="md:hidden h-10 w-10 rounded-lg border border-slate-200 text-brand-dark dark:border-dark-border dark:text-dark-text" aria-label="Abrir menú">
+            <button id="mobile-menu-toggle" class="md:hidden h-10 w-10 rounded-lg border border-slate-200 text-brand-dark dark:border-dark-border dark:text-dark-text" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
               <i class="fa-solid fa-bars"></i>
             </button>
           </div>
         </div>
+      </div>
+      <div id="mobile-menu" class="md:hidden hidden border-t border-slate-100 dark:border-dark-border">
+        <nav class="mx-auto max-w-6xl px-4 py-4 flex flex-col gap-3 text-sm font-medium">
+          <a class="hover:text-brand-blue dark:hover:text-dark-blue" href="#inicio">Inicio</a>
+          <a class="hover:text-brand-blue dark:hover:text-dark-blue" href="#accesos">Trámites</a>
+          <a class="hover:text-brand-blue dark:hover:text-dark-blue" href="#noticias">Noticias</a>
+          <a class="hover:text-brand-blue dark:hover:text-dark-blue" href="#municipio">Municipio</a>
+          <a class="hover:text-brand-blue dark:hover:text-dark-blue" href="#contacto">Contacto</a>
+          <a class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-blue px-4 py-2 text-white font-semibold" href="#contacto">
+            <i class="fa-solid fa-message"></i>
+            Contactar
+          </a>
+        </nav>
       </div>
     </header>
 
@@ -421,6 +434,21 @@
         root.classList.toggle('dark');
         localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
         updateIcon();
+      });
+    }
+    const mobileToggle = document.getElementById('mobile-menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileToggle && mobileMenu) {
+      mobileToggle.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        mobileToggle.setAttribute('aria-expanded', String(!isOpen));
+      });
+      mobileMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileToggle.setAttribute('aria-expanded', 'false');
+        });
       });
     }
   </script>
